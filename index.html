@@ -1,118 +1,785 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FRAME | AI Video Studio</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Xbox Game Store</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0d0f14;color:#f5f6fa;font-family:Arial,Tahoma,sans-serif}
-header{height:65px;border-bottom:1px solid #292e39;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#11141b}
-.logo{font-size:21px;font-weight:bold;letter-spacing:2px}
-.logo span{color:#aab9ff}
-.tag{font-size:11px;color:#aab3c5;border:1px solid #303747;padding:8px 13px;border-radius:20px}
-main{max-width:1050px;margin:auto;padding:55px 20px}
-.hero{text-align:center;margin-bottom:35px}
-.hero small{color:#aab9ff}
-h1{font-size:38px;margin:15px 0}
-.hero p{color:#929bad;font-size:14px;line-height:2}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.panel{background:#171b24;border:1px solid #2a303d;border-radius:17px;padding:20px}
-.panel h2{font-size:15px;margin:0 0 20px}
-.upload{height:190px;border:1px dashed #64718e;border-radius:13px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;background:#1b2130}
-.upload b{font-size:30px;color:#b7c4ff;margin-bottom:12px}
-.upload p{font-size:12px;color:#a0a9bb;line-height:2}
-input[type=file]{display:none}
-label{display:block;font-size:12px;margin:20px 0 9px;color:#dce1ed}
-textarea{width:100%;height:105px;background:#10141c;border:1px solid #303747;border-radius:10px;color:white;padding:12px;resize:vertical;outline:none;line-height:1.8}
-select{background:#10141c;color:white;border:1px solid #303747;border-radius:9px;padding:10px;width:100%;margin-top:8px}
-button{border:0;background:#aab9ff;color:#101526;font-weight:bold;padding:14px;border-radius:10px;width:100%;margin-top:18px;cursor:pointer}
-.preview{height:230px;background:#0e121a;border:1px solid #303747;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.preview video{width:100%;height:100%;object-fit:contain}
-.placeholder{text-align:center;color:#929bad;font-size:12px;line-height:2}
-.play{font-size:35px;color:#aab9ff}
-.status{color:#aab3c5;font-size:11px;margin-top:15px}
-.timeline{margin-top:20px;padding:15px;background:#11151e;border:1px solid #303747;border-radius:10px}
-.track{height:30px;border-radius:6px;background:#242c3b;margin-top:12px}
-footer{text-align:center;color:#6f788a;font-size:11px;padding:30px}
-@media(max-width:700px){.layout{grid-template-columns:1fr}main{padding:35px 14px}h1{font-size:29px}}
+*{
+ box-sizing:border-box;
+ font-family:Tahoma,Arial,sans-serif;
+}
+
+body{
+ margin:0;
+ color:#fff;
+ background:
+ radial-gradient(circle at 10% 15%,#346bb5,transparent 35%),
+ radial-gradient(circle at 90% 40%,#6748ae,transparent 40%),
+ radial-gradient(circle at 30% 90%,#087d88,transparent 35%),
+ #111827;
+ background-attachment:fixed;
+ min-height:100vh;
+ padding-bottom:120px;
+}
+
+.glass{
+ background:rgba(255,255,255,.12);
+ backdrop-filter:blur(22px);
+ -webkit-backdrop-filter:blur(22px);
+ border:1px solid rgba(255,255,255,.25);
+ box-shadow:0 8px 32px rgba(0,0,0,.18),
+ inset 0 1px 1px rgba(255,255,255,.2);
+ border-radius:24px;
+}
+
+header{
+ padding:25px 16px;
+ text-align:center;
+}
+
+h1{
+ font-size:30px;
+ margin:10px 0;
+}
+
+h2{font-size:21px}
+
+p{line-height:1.8}
+
+.container{
+ max-width:1200px;
+ margin:auto;
+ padding:14px;
+}
+
+button{
+ cursor:pointer;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ border:1px solid rgba(255,255,255,.3);
+ border-radius:15px;
+ padding:12px;
+ background:rgba(255,255,255,.14);
+ transition:.2s;
+}
+
+button:active{transform:scale(.96)}
+
+button:hover{
+ background:rgba(255,255,255,.25);
+}
+
+.console-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+
+.console{
+ padding:15px;
+ text-align:center;
+}
+
+.console img{
+ width:100%;
+ height:170px;
+ object-fit:contain;
+}
+
+.console.active{
+ border:2px solid #69f5ac;
+ box-shadow:0 0 22px #35e89955;
+}
+
+.price{
+ color:#a0ffcc;
+ font-size:19px;
+ font-weight:bold;
+}
+
+#storage{
+ padding:18px;
+ margin:20px 0;
+}
+
+.track{
+ height:15px;
+ background:#0005;
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+
+#fill{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#44e49b,#55cfff);
+ transition:.3s;
+}
+
+#search{
+ width:100%;
+ padding:16px;
+ color:white;
+ background:#ffffff18;
+ border:1px solid #ffffff44;
+ border-radius:18px;
+ font-size:17px;
+ outline:none;
+}
+
+#search::placeholder{color:#ddd}
+
+.categories{
+ display:flex;
+ overflow-x:auto;
+ gap:9px;
+ padding:15px 0;
+ scrollbar-width:thin;
+}
+
+.categories button{
+ white-space:nowrap;
+ flex-shrink:0;
+}
+
+.categories .active{
+ background:#16875d;
+}
+
+#games{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+ gap:14px;
+}
+
+.game{
+ overflow:hidden;
+ padding:8px;
+}
+
+.cover{
+ width:100%;
+ aspect-ratio:460/215;
+ object-fit:cover;
+ border-radius:15px;
+ background:#ffffff12;
+}
+
+.info{padding:7px}
+
+.name{
+ font-size:16px;
+ font-weight:bold;
+ min-height:42px;
+ direction:ltr;
+ text-align:left;
+}
+
+.size{
+ font-size:15px;
+ color:#d4e7ff;
+ margin:8px 0;
+}
+
+.add{
+ width:100%;
+ background:linear-gradient(135deg,#169b69,#08734e);
+}
+
+.add.selected{
+ background:#455b75;
+}
+
+#cartBar{
+ position:fixed;
+ bottom:12px;
+ left:3%;
+ width:94%;
+ z-index:10;
+ padding:14px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ background:rgba(25,35,55,.85);
+}
+
+#drawer{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ max-height:75vh;
+ overflow:auto;
+ padding:22px;
+ z-index:20;
+ border-radius:28px 28px 0 0;
+ background:rgba(24,33,52,.97);
+ transform:translateY(110%);
+ transition:transform .3s;
+}
+
+#drawer.open{
+ transform:translateY(0);
+}
+
+#overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:19;
+}
+
+#overlay.open{display:block}
+
+.cart-item{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:12px 0;
+ border-bottom:1px solid #ffffff33;
+}
+
+.remove{
+ background:#b83e55;
+ padding:8px 12px;
+}
+
+#toast{
+ position:fixed;
+ top:15px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#172f26;
+ color:white;
+ padding:12px 20px;
+ border-radius:15px;
+ z-index:50;
+ display:none;
+}
+
+@media(min-width:700px){
+ .console img{height:230px}
+ #games{
+ grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+ }
+}
+
+@media(max-width:400px){
+ .console img{height:110px}
+ .console{padding:8px}
+ .price{font-size:15px}
+ #games{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">FRAME<span>.</span></div>
-<div class="tag">AI VIDEO STUDIO</div>
+<h1>🎮 Xbox Game Store</h1>
+<p>انتخاب بازی برای کنسول شما</p>
 </header>
-<main>
-<section class="hero">
-<small>استودیوی هوشمند ویدیو</small>
-<h1>ایده‌ات را به تصویر بکش</h1>
-<p>ویدیوی خودت را وارد کن و توضیح بده چه تغییری می‌خواهی.<br>یک فضای ساده برای شروع خلاقیت.</p>
-</section>
-<div class="layout">
-<section class="panel">
-<h2>ساخت پروژه جدید</h2>
-<label class="upload" for="video">
-<b>＋</b>
-<strong id="uploadText">انتخاب ویدیو</strong>
-<p>برای انتخاب فایل ضربه بزن<br>MP4 · MOV · WEBM</p>
-</label>
-<input id="video" type="file" accept="video/*">
-<label for="prompt">توضیح ویرایش</label>
-<textarea id="prompt" placeholder="مثلاً: رنگ ویدیو را سینمایی کن و کیفیت اصلی را حفظ کن..."></textarea>
-<label for="style">سبک ویدیو</label>
-<select id="style">
-<option>طبیعی</option>
-<option>سینمایی</option>
-<option>مستند</option>
-<option>مینیمال</option>
-</select>
-<label for="quality">کیفیت خروجی</label>
-<select id="quality">
-<option>720p</option>
-<option>1080p</option>
-<option>4K</option>
-</select>
-<button id="prepare">آماده‌سازی پروژه</button>
-<p class="status" id="status">هنوز پروژه‌ای ساخته نشده است.</p>
-</section>
-<section class="panel">
-<h2>پیش‌نمایش ویدیو</h2>
-<div class="preview" id="preview">
-<div class="placeholder"><div class="play">▶</div>پیش‌نمایش ویدیوی شما<br>پس از انتخاب فایل اینجا نمایش داده می‌شود.</div>
+
+<main class="container">
+
+<h2>۱. انتخاب کنسول</h2>
+
+<div class="console-grid">
+
+<div id="s" class="console glass"
+onclick="selectConsole('s')">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/43/Xbox_Series_S_logo.svg"
+alt="Xbox Series S">
+
+<h2>Series S</h2>
+<p>512 GB</p>
+<div class="price">۳٬۰۰۰٬۰۰۰ تومان</div>
+<button>انتخاب سری اس</button>
 </div>
-<div class="timeline">
-<strong style="font-size:12px">تایم‌لاین</strong>
-<div class="track"></div>
+
+<div id="x" class="console glass"
+onclick="selectConsole('x')">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/77/Xbox_Series_X_logo.svg"
+alt="Xbox Series X">
+
+<h2>Series X</h2>
+<p>1 TB</p>
+<div class="price">۳٬۵۰۰٬۰۰۰ تومان</div>
+<button>انتخاب سری ایکس</button>
 </div>
-<p class="status" id="filename">فایلی انتخاب نشده</p>
-</section>
+
 </div>
+
+<div id="storage" class="glass">
+<h2>💾 حافظه کنسول</h2>
+<div id="storageText"></div>
+<div class="track"><div id="fill"></div></div>
+<div id="remaining"></div>
+</div>
+
+<h2>۲. انتخاب بازی‌ها</h2>
+
+<input id="search"
+placeholder="🔍 جست‌وجوی نام بازی..."
+oninput="renderGames()">
+
+<div class="categories" id="categories"></div>
+
+<div id="games"></div>
+
 </main>
-<footer>FRAME STUDIO · فضای خلاقیت و ویرایش ویدیو</footer>
+
+<div id="cartBar" class="glass">
+<div>
+<b>🛒 سبد بازی‌ها</b>
+<div id="cartCount">۰ بازی</div>
+</div>
+
+<button onclick="openCart()">مشاهده لیست ▲</button>
+</div>
+
+<div id="overlay" onclick="closeCart()"></div>
+
+<section id="drawer" class="glass">
+
+<div class="cart-item">
+<h2>لیست بازی‌های انتخاب‌شده</h2>
+<button onclick="closeCart()">✕</button>
+</div>
+
+<div id="cartItems"></div>
+
+<h2 id="cartTotal"></h2>
+
+<button class="remove" onclick="clearCart()">
+پاک کردن همه بازی‌ها
+</button>
+
+</section>
+
+<div id="toast"></div>
+
 <script>
-const fileInput=document.getElementById('video');
-let videoURL=null;
-fileInput.addEventListener('change',()=>{
- const file=fileInput.files[0];
- if(!file)return;
- if(videoURL)URL.revokeObjectURL(videoURL);
- videoURL=URL.createObjectURL(file);
- const player=document.createElement('video');
- player.src=videoURL;
- player.controls=true;
- player.playsInline=true;
- document.getElementById('preview').replaceChildren(player);
- document.getElementById('uploadText').textContent='ویدیو انتخاب شد';
- document.getElementById('filename').textContent=file.name;
+
+// تنظیمات کنسول‌ها
+
+const consoles={
+ s:{name:"Series S",capacity:364,price:3000000},
+ x:{name:"Series X",capacity:802,price:3500000}
+};
+
+// نام بازی | حجم تقریبی | شناسه تصویر Steam
+// هر بخش یک دسته‌بندی است.
+
+const catalog={
+
+"جهان باز":`
+GTA V|105|271590
+Red Dead Redemption 2|120|1174180
+Cyberpunk 2077|75|1091500
+Forza Horizon 5|130|1551360
+Watch Dogs 2|28|447040
+Assassin's Creed Odyssey|65|812140
+Assassin's Creed Valhalla|100|2208920
+Far Cry 5|40|552520
+Far Cry 6|60|2369390
+Just Cause 3|45|225540
+`,
+
+"اکشن":`
+Batman Arkham Knight|50|208650
+Marvel's Guardians of the Galaxy|80|1088850
+Control|42|870780
+Devil May Cry 5|35|601150
+DOOM Eternal|85|782330
+DOOM|60|379720
+Sekiro|17|814380
+Tomb Raider|12|203160
+Rise of the Tomb Raider|25|391220
+Shadow of the Tomb Raider|40|750920
+`,
+
+"ماشینی":`
+Forza Horizon 4|80|1293830
+Forza Motorsport|130|2440510
+Need for Speed Heat|35|1222680
+Need for Speed Payback|30|1262580
+Need for Speed Unbound|35|1846380
+Burnout Paradise Remastered|10|1238080
+GRID Legends|50|1307710
+DiRT Rally 2.0|100|690790
+Assetto Corsa|15|244210
+Wreckfest|30|228380
+`,
+
+"ترسناک":`
+Resident Evil 2|25|883710
+Resident Evil 3|25|952060
+Resident Evil 4|60|2050650
+Resident Evil 7|24|418370
+Resident Evil Village|50|1196590
+Outlast|5|238320
+Outlast 2|20|414700
+Alien Isolation|35|214490
+Little Nightmares|5|424840
+Little Nightmares II|10|860510
+`,
+
+"تیراندازی":`
+Apex Legends|85|1172470
+PUBG Battlegrounds|45|578080
+Call of Duty Warzone|110|1938090
+Titanfall 2|45|1237970
+Battlefield 1|70|1238840
+Battlefield V|90|1238810
+Battlefield 2042|85|1517290
+Halo Infinite|75|1240440
+DOOM 64|1|1148590
+Borderlands 3|75|397540
+`,
+
+"ورزشی":`
+EA Sports FC 24|50|2195250
+EA Sports FC 25|55|2669320
+eFootball|45|1665460
+NBA 2K24|150|2338770
+WWE 2K24|80|2315690
+UFC 4|40|0
+Rocket League|25|252950
+Skate 3|7|0
+F1 23|80|2108330
+Tony Hawk Pro Skater 1+2|30|0
+`,
+
+"معمایی":`
+Portal 2|13|620
+Portal|4|400
+The Talos Principle|5|257510
+The Witness|6|210970
+Inside|4|304430
+Limbo|1|48000
+Superliminal|3|1049410
+The Stanley Parable Ultra Deluxe|5|1703340
+The Turing Test|5|499520
+The Swapper|2|231160
+`,
+
+"ماجراجویی":`
+A Way Out|25|1222700
+It Takes Two|50|1426210
+Unravel Two|8|1225570
+Ori and the Blind Forest|10|387290
+Ori and the Will of the Wisps|20|1057090
+Hollow Knight|9|367520
+Psychonauts 2|30|607080
+Stray|10|1332010
+Cuphead|4|268910
+Celeste|2|504230
+`,
+
+"نقش آفرینی":`
+Elden Ring|60|1245620
+The Witcher 3|50|292030
+Skyrim Special Edition|25|489830
+Fallout 4|45|377160
+Fallout 76|95|1151340
+Dark Souls III|25|374320
+Dragon Age Inquisition|45|1222690
+Mass Effect Legendary Edition|110|1328670
+Baldur's Gate 3|150|1086940
+Lies of P|50|1627720
+`,
+
+"آنلاین و سبک":`
+Minecraft|2|0
+Fortnite|65|0
+Fall Guys|10|1097150
+Roblox|2|0
+Among Us|1|945360
+Sea of Thieves|100|1172620
+Grounded|15|962130
+Stardew Valley|1|413150
+Terraria|1|105600
+Human Fall Flat|5|477160
+`
+
+};
+
+// تبدیل اطلاعات به آرایه
+
+let games=[];
+
+Object.entries(catalog).forEach(([category,rows])=>{
+ rows.trim().split("\n").forEach(row=>{
+  const [name,size,steam]=row.split("|");
+  games.push({
+   id:games.length,
+   name,
+   size:Number(size),
+   steam,
+   category
+  });
+ });
 });
-document.getElementById('prepare').addEventListener('click',()=>{
- if(!fileInput.files.length){alert('ابتدا یک ویدیو انتخاب کن.');return;}
- if(!document.getElementById('prompt').value.trim()){alert('توضیح ویرایش را بنویس.');return;}
- document.getElementById('status').textContent='تنظیمات پروژه آماده شد.';
- alert('پروژه آماده شد! قابلیت پردازش هوش مصنوعی را در مراحل بعد اضافه می‌کنیم.');
-});
+
+let saved={};
+
+try{
+ saved=JSON.parse(
+ localStorage.getItem("xboxStore")||"{}"
+ )||{};
+}catch(e){}
+
+let current=saved.console==="x"?"x":"s";
+
+let selected=new Set(
+ (saved.selected||[]).filter(
+ id=>Number.isInteger(id)&&games[id]
+ )
+);
+
+let category="همه";
+
+const $=id=>document.getElementById(id);
+
+const fa=n=>Number(n).toLocaleString("fa-IR");
+
+function save(){
+ try{
+ localStorage.setItem("xboxStore",
+ JSON.stringify({
+ console:current,
+ selected:[...selected]
+ }));
+ }catch(e){}
+}
+
+function used(){
+ return [...selected].reduce(
+ (sum,id)=>sum+games[id].size,0
+ );
+}
+
+function selectConsole(type){
+
+ if(used()>consoles[type].capacity){
+ notify("حجم بازی‌ها برای این کنسول کافی نیست");
+ return;
+ }
+
+ current=type;
+ save();
+ update();
+}
+
+function renderCategories(){
+
+ $("categories").innerHTML=
+ ["همه",...Object.keys(catalog)].map(c=>`
+ <button class="${category===c?"active":""}"
+ onclick="changeCategory('${c}')">
+ ${c}
+ </button>
+ `).join("");
+
+}
+
+function changeCategory(c){
+ category=c;
+ renderCategories();
+ renderGames();
+}
+
+// عکس بازی از CDN استیم
+
+function cover(g){
+
+ if(g.steam==="0"){
+ const ids={
+ "Minecraft":"Minecraft",
+ "Fortnite":"Fortnite",
+ "Roblox":"Roblox",
+ "UFC 4":"EA Sports UFC 4",
+ "Skate 3":"Skate 3",
+ "Tony Hawk Pro Skater 1+2":"Tony Hawk Pro Skater"
+ };
+
+ const query=encodeURIComponent(
+ ids[g.name]||g.name
+ );
+
+ return `https://placehold.co/460x215/17253d/ffffff?text=${query}`;
+ }
+
+ return `https://cdn.akamai.steamstatic.com/steam/apps/${g.steam}/header.jpg`;
+
+}
+
+function renderGames(){
+
+ const q=$("search").value.toLowerCase().trim();
+
+ const filtered=games.filter(g=>
+ (category==="همه"||g.category===category)
+ &&g.name.toLowerCase().includes(q)
+ );
+
+ $("games").innerHTML=filtered.map(g=>`
+ <article class="game glass">
+
+ <img class="cover"
+ loading="lazy"
+ src="${cover(g)}"
+ alt="${g.name}"
+ onerror="this.onerror=null;this.src='https://placehold.co/460x215/17253d/ffffff?text=GAME'">
+
+ <div class="info">
+
+ <div class="name">${g.name}</div>
+
+ <div class="size">
+ 💾 ${fa(g.size)} GB
+ </div>
+
+ <button
+ class="add ${selected.has(g.id)?"selected":""}"
+ onclick="toggleGame(${g.id})">
+
+ ${selected.has(g.id)?"✓ انتخاب شده":"+ افزودن"}
+
+ </button>
+
+ </div>
+ </article>
+ `).join("");
+
+ if(!filtered.length){
+ $("games").innerHTML="<p>بازی پیدا نشد.</p>";
+ }
+
+}
+
+function toggleGame(id){
+
+ if(selected.has(id)){
+ selected.delete(id);
+ }else{
+
+ if(used()+games[id].size>
+ consoles[current].capacity){
+ notify("حافظه کنسول کافی نیست!");
+ return;
+ }
+
+ selected.add(id);
+ notify("بازی به لیست اضافه شد");
+
+ }
+
+ save();
+ update();
+}
+
+function update(){
+
+ const c=consoles[current];
+ const total=used();
+ const free=c.capacity-total;
+
+ $("s").classList.toggle("active",current==="s");
+ $("x").classList.toggle("active",current==="x");
+
+ $("storageText").textContent=
+ `${fa(total)} از ${fa(c.capacity)} گیگابایت مصرف شده`;
+
+ $("fill").style.width=
+ Math.min(100,total/c.capacity*100)+"%";
+
+ $("remaining").textContent=
+ `حافظه باقی‌مانده: ${fa(free)} گیگابایت`;
+
+ $("cartCount").textContent=
+ `${fa(selected.size)} بازی انتخاب شده`;
+
+ renderGames();
+ renderCart();
+}
+
+function renderCart(){
+
+ $("cartItems").innerHTML=
+ [...selected].map(id=>{
+ const g=games[id];
+
+ return `
+ <div class="cart-item">
+ <div>
+ <b>${g.name}</b>
+ <div>${fa(g.size)} GB</div>
+ </div>
+
+ <button class="remove"
+ onclick="toggleGame(${id})">
+ حذف
+ </button>
+ </div>
+ `;
+ }).join("")||"<p>سبد بازی خالی است.</p>";
+
+ $("cartTotal").textContent=
+ `قیمت: ${fa(consoles[current].price)} تومان`;
+
+}
+
+function openCart(){
+ renderCart();
+ $("drawer").classList.add("open");
+ $("overlay").classList.add("open");
+}
+
+function closeCart(){
+ $("drawer").classList.remove("open");
+ $("overlay").classList.remove("open");
+}
+
+function clearCart(){
+ if(confirm("همه بازی‌ها پاک شوند؟")){
+ selected.clear();
+ save();
+ update();
+ }
+}
+
+let toastTimer;
+
+function notify(message){
+ $("toast").textContent=message;
+ $("toast").style.display="block";
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(()=>{
+ $("toast").style.display="none";
+ },2200);
+}
+
+// شروع سایت
+
+renderCategories();
+update();
+
 </script>
+
 </body>
 </html>
